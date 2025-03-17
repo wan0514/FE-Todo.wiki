@@ -53,15 +53,32 @@ src/
 ## 2. 최종 선택 구조 (하이브리드 도메인 중심)
 ```
 src/
-├── board/                # 보드 도메인
-│   ├── handlers/        # 이벤트 위임
-│   ├── store/          # 통합 상태 관리
-│   ├── dialogs/        # 보드 관련 dialog
-│   ├── column/         # 칼럼 도메인
-│   └── task/           # 태스크 도메인
-├── activity/           # 활동 기록 도메인
-├── shared/             # 공통 모듈
-└── main.js            # 진입점
+└── board/
+    ├── handlers/
+    │   ├── eventHandlers.js    // Kanban 이벤트 위임 관련
+    │   ├── sortHandlers.js     // 정렬 관련 핸들러
+    │   └── taskHandlers.js     // 태스크 생성/삭제 관련 핸들러
+    ├── renderers/
+    │   ├── column.js           // 칼럼 렌더링 관련
+    │   ├── task.js             // 태스크 렌더링 관련
+    │   └── template.js         // 템플릿 생성 관련
+    ├── store.js                // 보드 데이터 관리
+    └── index.js                // 보드 초기화
+└── activity/
+    ├── handlers.js             // 활동 관련 핸들러
+    ├── renderer.js             // 활동 렌더링 관련
+    ├── store.js                // 활동 데이터 관리
+    └── index.js                // 활동 초기화
+└── shared/
+    ├── components/
+    │   └── dialog/
+    │       ├── index.js        // 다이얼로그 초기화 및 공개 API
+    │       └── renderer.js     // 다이얼로그 렌더링 관련
+    └── utils/
+        ├── dom.js              // DOM 조작 유틸리티
+        ├── fetch.js            // 데이터 통신 유틸리티
+        ├── common.js           // 공통 유틸리티 함수
+        └── index.js            // 유틸리티 진입점
 ```
 
 ## 3. 구조 선택의 진화 과정
@@ -83,6 +100,11 @@ src/
 - Board 도메인으로 칼럼과 태스크 통합
 - 이벤트 위임과 상태 관리 문제 해결
 - 도메인 독립성과 효율성의 균형 달성
+
+### 5) 최종 구조로의 전환
+- 핸들러를 기능별로 세분화하여 가독성 향상
+- 렌더링 로직을 별도의 파일로 분리하여 유지보수 용이
+- 공통 모듈을 `shared` 폴더로 통합하여 재사용성 극대화
 
 ## 4. 최종 구조의 장단점
 
